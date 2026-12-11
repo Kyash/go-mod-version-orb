@@ -19,10 +19,7 @@ configuration.
 ## Requirements
 
 - CircleCI Dynamic Configuration must be enabled for your project.
-- Keep `go.mod` at the repository root and the continuation configuration at
-  `.circleci/continue_config.yml`.
-- If you use the `cimg/go` image in the example, a tag must exist for the exact
-  version selected from `go.mod`.
+- Your repository must have a `go.mod` file.
 
 ## Example
 
