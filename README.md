@@ -83,14 +83,6 @@ Contributions are welcome!
 
 If you find a bug or have an idea, please open an issue or a pull request.
 
-## Retrying a failed Orb publish
-
-If tagpr created a Git tag but publishing the Orb failed, open the **Release**
-workflow in GitHub Actions. Select **Run workflow**, choose `main`, and enter
-the existing Git tag (for example, `v1.0.1`). The workflow publishes the
-`orb.yml` from that tag. The `CIRCLECI_ORB_PUBLISH_TOKEN` repository secret
-must have permission to publish to the `kyash` namespace.
-
 ## License
 
 [MIT License](LICENSE)
