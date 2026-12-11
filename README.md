@@ -20,7 +20,6 @@ configuration.
 
 - CircleCI Dynamic Configuration must be enabled for your project.
 - Your repository must have a `go.mod` file.
-- Place the continuation configuration at `.circleci/continue_config.yml`.
 
 ## Example
 
@@ -74,6 +73,20 @@ toolchain go1.26.10
 
 The orb passes `1.26.10` to the continuation configuration.
 The `build` job then uses `cimg/go:1.26.10`.
+
+### Custom continuation configuration
+
+The `prepare` job uses `.circleci/continue_config.yml` by default. With an Orb
+version that supports `configuration-path`, pass a path relative to the
+repository root in the setup workflow:
+
+```yaml
+workflows:
+  setup:
+    jobs:
+      - go-version/prepare:
+          configuration-path: .circleci/workflows/build.yml
+```
 
 ## Contributing
 

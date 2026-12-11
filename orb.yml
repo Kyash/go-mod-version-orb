@@ -15,6 +15,12 @@ jobs:
     description: >
       Reads the Go version from go.mod and starts the continuation pipeline.
 
+    parameters:
+      configuration-path:
+        description: Path to the continuation configuration file
+        type: string
+        default: .circleci/continue_config.yml
+
     docker:
       - image: cimg/go:1.27
 
@@ -39,4 +45,4 @@ jobs:
 
       - continuation/continue:
           parameters: /tmp/pipeline-parameters.json
-          configuration_path: .circleci/continue_config.yml
+          configuration_path: << parameters.configuration-path >>
