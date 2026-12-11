@@ -20,6 +20,7 @@ configuration.
 
 - CircleCI Dynamic Configuration must be enabled for your project.
 - Your repository must have a `go.mod` file.
+- Place the continuation configuration at `.circleci/continue_config.yml`.
 
 ## Example
 
