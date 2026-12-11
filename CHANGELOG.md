@@ -1,5 +1,9 @@
 # Changelog
 
+## [v1.0.1](https://github.com/Kyash/go-mod-version-orb/compare/v1.0.0...v1.0.1) - 2026-12-11
+
+- Improve Orb documentation and release recovery by @unionsep in https://github.com/Kyash/go-mod-version-orb/pull/9
+
 ## [v1.0.0](https://github.com/Kyash/go-mod-version-orb/compare/v0.0.4...v1.0.0) - 2026-12-11
 
 - Update the README example to use orb v1.0.0 by @unionsep in https://github.com/Kyash/go-mod-version-orb/pull/7
