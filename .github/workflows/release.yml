@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing Git release tag to publish (for example, v1.0.1)
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -12,31 +18,44 @@ permissions:
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check the requested release tag
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Enter an existing Git release tag in vMAJOR.MINOR.PATCH format." >&2
+            exit 1
+          fi
+
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || '' }}
 
       - name: Run tagpr
+        if: github.event_name == 'push'
         id: tagpr
         uses: Songmu/tagpr@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install CircleCI CLI
-        if: steps.tagpr.outputs.tag != ''
+        if: github.event_name == 'workflow_dispatch' || steps.tagpr.outputs.tag != ''
         run: |
           curl -1sLf 'https://packages.circleci.com/public/setup.deb.sh' | sudo -E bash
           sudo apt-get install -y circleci
 
       - name: Validate and publish orb
-        if: steps.tagpr.outputs.tag != ''
+        if: github.event_name == 'workflow_dispatch' || steps.tagpr.outputs.tag != ''
         env:
           CIRCLE_TOKEN: ${{ secrets.CIRCLECI_ORB_PUBLISH_TOKEN }}
-          RELEASE_TAG: ${{ steps.tagpr.outputs.tag }}
+          RELEASE_TAG: ${{ inputs.tag || steps.tagpr.outputs.tag }}
         run: |
           set -euo pipefail
 

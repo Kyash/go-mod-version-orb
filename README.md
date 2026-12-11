@@ -1,5 +1,8 @@
 # go-mod-version
 
+[![CircleCI Orb Version](https://badges.circleci.com/orbs/kyash/go-mod-version.svg)](https://circleci.com/developer/orbs/orb/kyash/go-mod-version)
+[![MIT License](https://img.shields.io/badge/license-MIT-red.svg?style=flat)](LICENSE)
+
 A CircleCI orb that reads the Go version from `go.mod`.
 
 The orb passes the version to your CircleCI pipeline. You can use it to
@@ -16,7 +19,10 @@ configuration.
 ## Requirements
 
 - CircleCI Dynamic Configuration must be enabled for your project.
-- Your repository must have a `go.mod` file.
+- Keep `go.mod` at the repository root and the continuation configuration at
+  `.circleci/continue_config.yml`.
+- If you use the `cimg/go` image in the example, a tag must exist for the exact
+  version selected from `go.mod`.
 
 ## Example
 
@@ -76,6 +82,14 @@ The `build` job then uses `cimg/go:1.26.10`.
 Contributions are welcome!
 
 If you find a bug or have an idea, please open an issue or a pull request.
+
+## Retrying a failed Orb publish
+
+If tagpr created a Git tag but publishing the Orb failed, open the **Release**
+workflow in GitHub Actions. Select **Run workflow**, choose `main`, and enter
+the existing Git tag (for example, `v1.0.1`). The workflow publishes the
+`orb.yml` from that tag. The `CIRCLECI_ORB_PUBLISH_TOKEN` repository secret
+must have permission to publish to the `kyash` namespace.
 
 ## License
 
