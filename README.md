@@ -1,5 +1,8 @@
 # go-mod-version
 
+[![CircleCI Orb Version](https://badges.circleci.com/orbs/kyash/go-mod-version.svg)](https://circleci.com/developer/orbs/orb/kyash/go-mod-version)
+[![MIT License](https://img.shields.io/badge/license-MIT-red.svg?style=flat)](LICENSE)
+
 A CircleCI orb that reads the Go version from `go.mod`.
 
 The orb passes the version to your CircleCI pipeline. You can use it to
@@ -17,6 +20,7 @@ configuration.
 
 - CircleCI Dynamic Configuration must be enabled for your project.
 - Your repository must have a `go.mod` file.
+- Place the continuation configuration at `.circleci/continue_config.yml`.
 
 ## Example
 

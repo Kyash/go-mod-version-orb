@@ -25,10 +25,12 @@ jobs:
           name: Prepare Go Version parameter
           command: |
             go_version=$(go mod edit -json | jq -r '
-              (if .Toolchain == "default" then .Go else (.Toolchain // .Go) end) | ltrimstr("go")
+              (if .Toolchain == "default" then .Go else (.Toolchain // .Go) end)
+              | (. // "")
+              | ltrimstr("go")
             ')
 
-            if [ -z "$go_version" ] || [ "$go_version" = "null" ]; then
+            if [ -z "$go_version" ]; then
               echo "Go version could not be determined from go.mod" >&2
               exit 1
             fi
