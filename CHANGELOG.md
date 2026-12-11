@@ -1,5 +1,9 @@
 # Changelog
 
+## [v1.0.2](https://github.com/Kyash/go-mod-version-orb/compare/v1.0.1...v1.0.2) - 2026-12-11
+
+- Allow a custom continuation configuration path by @unionsep in https://github.com/Kyash/go-mod-version-orb/pull/11
+
 ## [v1.0.1](https://github.com/Kyash/go-mod-version-orb/compare/v1.0.0...v1.0.1) - 2026-12-11
 
 - Improve Orb documentation and release recovery by @unionsep in https://github.com/Kyash/go-mod-version-orb/pull/9
